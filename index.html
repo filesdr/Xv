@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
   <title>STREAM — Premium Video Collection</title>
+
+  <!-- POPUNDER ADSTERRA CODE -->
+  <script data-cfasync="false" src="https://ahuramazda.org/1/2eb2b2fcfe6974c10dd7e7562d0d3150"></script>
+
   <style>
     /* ---------- RESET & BASE ---------- */
     * {
@@ -33,6 +37,9 @@
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+      /* Shared card width cap — keeps video & ad visually matched */
+      --card-max: 340px;
     }
 
     html {
@@ -79,13 +86,16 @@
       100% { opacity: 0.7; transform: translateX(-50%) scale(1.1); }
     }
 
-    /* ---------- LAYOUT ---------- */
+    /* ---------- PAGE SHELL (vertical centering) ---------- */
     .page {
       position: relative;
       z-index: 1;
       max-width: 1280px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     @media (min-width: 768px) {
@@ -99,13 +109,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 28px 0;
+      padding: 16px 0;
       position: relative;
       z-index: 2;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .header {
+        padding: 22px 0;
+      }
     }
 
     .logo {
-      font-size: 1.375rem;
+      font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       color: var(--text-primary);
@@ -146,13 +163,13 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.75rem;
+      font-size: 0.6875rem;
       font-weight: 500;
       letter-spacing: 0.04em;
       color: var(--text-tertiary);
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
-      padding: 7px 16px;
+      padding: 6px 12px;
       border-radius: var(--radius-pill);
       white-space: nowrap;
       backdrop-filter: blur(20px);
@@ -168,16 +185,35 @@
       flex-shrink: 0;
     }
 
-    /* ---------- HERO ---------- */
+    /* ---------- MAIN CONTENT ---------- */
+    .main {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 0 16px;
+      min-height: 0;
+    }
+
+    @media (min-width: 768px) {
+      .main {
+        padding: 20px 0 24px;
+      }
+    }
+
+    /* ---------- HERO (compact) ---------- */
     .hero {
       position: relative;
-      padding: 72px 0 64px;
       text-align: center;
+      padding: 0 0 20px;
+      width: 100%;
     }
 
     @media (min-width: 768px) {
       .hero {
-        padding: 100px 0 88px;
+        padding: 0 0 28px;
       }
     }
 
@@ -185,18 +221,18 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.75rem;
+      font-size: 0.6875rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 24px;
+      margin-bottom: 12px;
       opacity: 0;
       animation: fadeUp 0.9s var(--ease-out) 0.1s forwards;
     }
 
     .hero-eyebrow span {
-      width: 24px;
+      width: 20px;
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--accent));
     }
@@ -206,12 +242,12 @@
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 5.5vw, 3.75rem);
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
       font-weight: 700;
       letter-spacing: -0.03em;
-      line-height: 1.08;
-      max-width: 820px;
-      margin: 0 auto 20px;
+      line-height: 1.12;
+      max-width: 620px;
+      margin: 0 auto 10px;
       background: linear-gradient(180deg, #ffffff 30%, rgba(245, 245, 247, 0.72) 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -221,10 +257,10 @@
     }
 
     .hero p {
-      font-size: clamp(1rem, 2vw, 1.1875rem);
+      font-size: clamp(0.8125rem, 1.6vw, 0.9375rem);
       font-weight: 400;
       color: var(--text-secondary);
-      max-width: 520px;
+      max-width: 420px;
       margin: 0 auto;
       letter-spacing: -0.01em;
       opacity: 0;
@@ -232,43 +268,32 @@
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
+      from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ---------- VIDEO GRID ---------- */
+    /* ---------- VIDEO SECTION (centered, matched widths) ---------- */
     .video-section {
-      padding-bottom: 96px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
       opacity: 0;
       animation: fadeUp 0.9s var(--ease-out) 0.5s forwards;
     }
 
-    @media (min-width: 640px) {
-      .grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
-      }
+    .video-wrap {
+      width: 100%;
+      max-width: var(--card-max);
     }
 
-    @media (min-width: 1024px) {
-      .grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 28px;
-      }
-    }
-
-    /* ---------- VIDEO CARD ---------- */
+    /* ---------- CARD (single, image-based) ---------- */
     .card {
       position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.5s var(--ease-out), border-color 0.4s var(--ease-out), box-shadow 0.5s var(--ease-out);
@@ -276,12 +301,18 @@
       outline: none;
       display: flex;
       flex-direction: column;
+      width: 100%;
+      font-family: inherit;
+      color: inherit;
+      text-align: left;
+      padding: 0;
+      -webkit-appearance: none;
     }
 
     .card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-4px);
       border-color: var(--border-hover);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
     }
 
     .card:active {
@@ -293,33 +324,27 @@
       box-shadow: 0 0 0 3px var(--accent-glow), var(--shadow-card);
     }
 
-    /* Thumbnail area — exact 16:9, image fills edge to edge */
-    .card-thumb {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: var(--surface-raised);
-      flex-shrink: 0;
-    }
-
-    .card-thumb img {
+    /* Image — natural aspect ratio, straight edges */
+    .card-image {
       display: block;
       width: 100%;
-      height: 100%;
-      object-fit: fill;
-      transition: opacity 0.5s ease;
-      opacity: 1;
+      height: auto;
+      border-radius: 0;
+      object-fit: unset;
+      aspect-ratio: auto;
       image-rendering: auto;
       -ms-interpolation-mode: bicubic;
     }
 
-    .card-thumb::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 55%, rgba(5, 5, 5, 0.45) 100%);
-      pointer-events: none;
+    /* Image wrapper for overlays */
+    .card-image-wrap {
+      position: relative;
+      width: 100%;
+      height: auto;
+      border-radius: 0;
+      overflow: visible;
+      background: transparent;
+      flex-shrink: 0;
     }
 
     /* Play button overlay */
@@ -334,8 +359,8 @@
     }
 
     .play-btn {
-      width: 62px;
-      height: 62px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(20px) saturate(180%);
@@ -345,34 +370,34 @@
       align-items: center;
       justify-content: center;
       transition: transform 0.45s var(--ease-out), background 0.35s ease, box-shadow 0.45s ease;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
       flex-shrink: 0;
     }
 
     .play-btn svg {
-      width: 22px;
-      height: 22px;
+      width: 16px;
+      height: 16px;
       fill: #fff;
-      margin-left: 3px;
+      margin-left: 2px;
       filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
     }
 
     .card:hover .play-btn {
-      transform: scale(1.12);
+      transform: scale(1.1);
       background: rgba(255, 255, 255, 0.22);
-      box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.05), 0 12px 40px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.5);
     }
 
     /* Lock badge on card */
     .lock-badge {
       position: absolute;
-      top: 12px;
-      left: 12px;
+      top: 8px;
+      left: 8px;
       z-index: 3;
       display: flex;
       align-items: center;
-      gap: 5px;
-      font-size: 0.625rem;
+      gap: 4px;
+      font-size: 0.5625rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -380,14 +405,14 @@
       background: rgba(0, 0, 0, 0.6);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      padding: 5px 10px;
-      border-radius: 6px;
+      padding: 4px 8px;
+      border-radius: 5px;
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .lock-badge svg {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       stroke: currentColor;
       stroke-width: 2;
       fill: none;
@@ -398,42 +423,42 @@
     /* Duration badge */
     .duration-badge {
       position: absolute;
-      bottom: 12px;
-      right: 12px;
+      bottom: 8px;
+      right: 8px;
       z-index: 3;
-      font-size: 0.6875rem;
+      font-size: 0.625rem;
       font-weight: 600;
       letter-spacing: 0.04em;
       color: #fff;
       background: rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      padding: 4px 9px;
-      border-radius: 6px;
+      padding: 3px 7px;
+      border-radius: 5px;
       font-variant-numeric: tabular-nums;
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     /* Card body */
     .card-body {
-      padding: 20px 22px 24px;
+      padding: 12px 14px 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 3px;
       flex: 1;
     }
 
     .card-index {
-      font-size: 0.625rem;
+      font-size: 0.5625rem;
       font-weight: 700;
       letter-spacing: 0.18em;
       color: var(--accent);
       text-transform: uppercase;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .card-title {
-      font-size: 1.0625rem;
+      font-size: 0.9375rem;
       font-weight: 600;
       letter-spacing: -0.015em;
       color: var(--text-primary);
@@ -441,26 +466,67 @@
     }
 
     .card-desc {
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
       color: var(--text-secondary);
       letter-spacing: -0.005em;
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
-    /* Missing thumbnail fallback */
-    .thumb-fallback {
-      position: absolute;
-      inset: 0;
+    /* ---------- NATIVE AD CARD (matched dimensions) ---------- */
+    .ad-card {
+      position: relative;
+      width: 100%;
+      max-width: var(--card-max);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.5s var(--ease-out), border-color 0.4s var(--ease-out), box-shadow 0.5s var(--ease-out);
+    }
+
+    .ad-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .ad-label {
+      font-size: 0.5625rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
       display: flex;
       align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #141414 0%, #1c1c1e 100%);
-      color: var(--text-tertiary);
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      z-index: 1;
+      gap: 6px;
+    }
+
+    .ad-label::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+    }
+
+    /* Native ad container — no forced styling that could break Adsterra */
+    #container-9aa23f644c343afe445ee027859c4edb {
+      width: 100%;
+      min-height: 60px;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Ensure any ad iframes/images render responsively */
+    #container-9aa23f644c343afe445ee027859c4edb iframe,
+    #container-9aa23f644c343afe445ee027859c4edb img {
+      max-width: 100%;
+      height: auto;
     }
 
     /* ---------- PREMIUM MODAL ---------- */
@@ -682,12 +748,19 @@
     /* ---------- FOOTER ---------- */
     .footer {
       border-top: 1px solid var(--border);
-      padding: 32px 0 40px;
+      padding: 14px 0 18px;
       text-align: center;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .footer {
+        padding: 18px 0 22px;
+      }
     }
 
     .footer p {
-      font-size: 0.75rem;
+      font-size: 0.6875rem;
       color: var(--text-tertiary);
       letter-spacing: 0.02em;
     }
@@ -718,6 +791,21 @@
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(255, 255, 255, 0.2);
     }
+
+    /* ---------- DESKTOP: pair side by side ---------- */
+    @media (min-width: 900px) {
+      .video-section {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 28px;
+      }
+      .video-wrap,
+      .ad-card {
+        max-width: 360px;
+        flex: 0 0 360px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -733,25 +821,76 @@
         STREAM
       </a>
       <span class="nav-label">Watch</span>
-      <div class="video-count" aria-label="3 videos available">
+      <div class="video-count" aria-label="1 video available">
         <span class="count-dot"></span>
-        3 videos available
+        1 video available
       </div>
     </header>
 
-    <!-- HERO -->
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="hero-eyebrow">
-        <span></span> Curated Collection <span></span>
-      </div>
-      <h1 id="hero-heading">Your next favourite watch starts here.</h1>
-      <p>Explore and enjoy our handpicked collection of videos.</p>
-    </section>
+    <!-- MAIN -->
+    <main class="main">
 
-    <!-- VIDEO GRID -->
-    <section class="video-section" aria-label="Video collection">
-      <div class="grid" id="grid"></div>
-    </section>
+      <!-- HERO (compact) -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-eyebrow">
+          <span></span> Curated Collection <span></span>
+        </div>
+        <h1 id="hero-heading">Your next favourite watch starts here.</h1>
+        <p>Explore and enjoy our handpicked collection of videos.</p>
+      </section>
+
+      <!-- VIDEO SECTION (single card + native ad card) -->
+      <section class="video-section" aria-label="Video collection">
+
+        <!-- VIDEO CARD -->
+        <div class="video-wrap">
+          <button
+            class="card"
+            type="button"
+            aria-label="Abrir conteúdo premium: The First Experience"
+            id="card-btn"
+          >
+            <div class="card-image-wrap">
+              <img
+                src="https://i.ibb.co/VpbNL3Qd/photo-output.png"
+                alt="Premium content"
+                loading="eager"
+                decoding="async"
+                style="display:block; width:100%; height:auto; border-radius:0;"
+                class="card-image"
+              >
+
+              <div class="play-overlay" aria-hidden="true">
+                <div class="play-btn">
+                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+
+              <span class="lock-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                Premium
+              </span>
+
+              <span class="duration-badge" aria-hidden="true">04:32</span>
+            </div>
+
+            <div class="card-body">
+              <span class="card-index">Video 01</span>
+              <h3 class="card-title">The First Experience</h3>
+              <p class="card-desc">Discover something worth watching.</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- NATIVE BANNER AD CARD -->
+        <aside class="ad-card" aria-label="Sponsored content">
+          <div class="ad-label">Sponsored</div>
+          <div id="container-9aa23f644c343afe445ee027859c4edb"></div>
+        </aside>
+
+      </section>
+
+    </main>
 
     <!-- FOOTER -->
     <footer class="footer">
@@ -786,7 +925,7 @@
       <a
         class="signup-btn"
         id="signup-btn"
-        href="https://auctionr.org/4/a1f98c353805f44c2b25e41258697b6d"
+        href="https://YOUR-SIGNUP-URL-HERE.com"
         rel="noopener noreferrer"
         aria-label="Inscrever-se gratuitamente"
       >
@@ -795,140 +934,25 @@
     </div>
   </div>
 
+  <!-- NATIVE BANNER ADSTERRA CODE -->
+  <script async fetchpriority="high" data-cfasync="false" src="https://brijmohan.org/21/9aa23f644c343afe445ee027859c4edb"></script>
+
+  <!-- SOCIAL BAR ADSTERRA CODE -->
+  <script data-cfasync="false" src="https://brijmohan.org/14/e920dcba0bf59d7428a1e444abc94ea1"></script>
+
   <script>
     (function () {
       'use strict';
 
       /* ============================================================
-         VIDEO DATA — THUMBNAILS EMBEDDED
-         ============================================================ */
-      const videos = [
-        {
-          title: "The First Experience",
-          description: "Discover something worth watching.",
-          duration: "04:32",
-          thumbnail: "https://i.ibb.co/fz82GX9C/IMG-8879.webp"
-        },
-        {
-          title: "Beyond The Ordinary",
-          description: "A different perspective awaits.",
-          duration: "06:15",
-          thumbnail: "https://i.ibb.co/VYr4Znn4/IMG-8875.jpg"
-        },
-        {
-          title: "The Final Chapter",
-          description: "Every story deserves an ending.",
-          duration: "08:20",
-          thumbnail: "https://i.ibb.co/BHNs1Mc9/IMG-8874.webp"
-        }
-      ];
-
-      /* ============================================================
          ELEMENTS
          ============================================================ */
-      const grid = document.getElementById('grid');
+      const cardBtn = document.getElementById('card-btn');
       const modal = document.getElementById('modal');
       const modalBackdrop = document.getElementById('modal-backdrop');
       const closeBtn = document.getElementById('close-btn');
-      const signupBtn = document.getElementById('signup-btn');
 
       let lastFocusedElement = null;
-
-      /* ============================================================
-         RENDER CARDS
-         ============================================================ */
-      function renderCards() {
-        videos.forEach(function (video, index) {
-          const card = document.createElement('article');
-          card.className = 'card';
-          card.setAttribute('role', 'button');
-          card.setAttribute('tabindex', '0');
-          card.setAttribute('aria-label', 'Abrir conteúdo premium: ' + video.title);
-
-          // Thumbnail
-          const thumb = document.createElement('div');
-          thumb.className = 'card-thumb';
-
-          const fallback = document.createElement('div');
-          fallback.className = 'thumb-fallback';
-          fallback.textContent = 'STREAM';
-          fallback.style.display = 'none';
-          thumb.appendChild(fallback);
-
-          if (video.thumbnail) {
-            const img = document.createElement('img');
-            img.src = video.thumbnail;
-            img.alt = video.title + ' thumbnail';
-            img.loading = 'lazy';
-            img.decoding = 'async';
-            img.onerror = function () {
-              img.style.display = 'none';
-              fallback.style.display = 'flex';
-            };
-            thumb.appendChild(img);
-          } else {
-            fallback.style.display = 'flex';
-          }
-
-          // Play overlay
-          const playOverlay = document.createElement('div');
-          playOverlay.className = 'play-overlay';
-          const playBtn = document.createElement('div');
-          playBtn.className = 'play-btn';
-          playBtn.setAttribute('aria-hidden', 'true');
-          playBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-          playOverlay.appendChild(playBtn);
-          thumb.appendChild(playOverlay);
-
-          // Lock badge
-          const lockBadge = document.createElement('span');
-          lockBadge.className = 'lock-badge';
-          lockBadge.innerHTML = '<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Premium';
-          thumb.appendChild(lockBadge);
-
-          // Duration badge
-          const durationBadge = document.createElement('span');
-          durationBadge.className = 'duration-badge';
-          durationBadge.textContent = video.duration;
-          thumb.appendChild(durationBadge);
-
-          // Body
-          const body = document.createElement('div');
-          body.className = 'card-body';
-
-          const idx = document.createElement('span');
-          idx.className = 'card-index';
-          idx.textContent = 'Video ' + String(index + 1).padStart(2, '0');
-
-          const title = document.createElement('h3');
-          title.className = 'card-title';
-          title.textContent = video.title;
-
-          const desc = document.createElement('p');
-          desc.className = 'card-desc';
-          desc.textContent = video.description;
-
-          body.appendChild(idx);
-          body.appendChild(title);
-          body.appendChild(desc);
-
-          card.appendChild(thumb);
-          card.appendChild(body);
-
-          // Events — open premium modal
-          card.addEventListener('click', function () {
-            openModal(card);
-          });
-          card.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              openModal(card);
-            }
-          });
-
-          grid.appendChild(card);
-        });
-      }
 
       /* ============================================================
          OPEN MODAL
@@ -940,7 +964,6 @@
         modal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
 
-        // Focus close button for accessibility
         setTimeout(function () {
           closeBtn.focus();
         }, 120);
@@ -963,6 +986,10 @@
       /* ============================================================
          EVENT LISTENERS
          ============================================================ */
+      cardBtn.addEventListener('click', function () {
+        openModal(cardBtn);
+      });
+
       closeBtn.addEventListener('click', function (e) {
         e.stopPropagation();
         closeModal();
@@ -974,12 +1001,6 @@
         if (e.key === 'Escape' && modal.classList.contains('open')) {
           closeModal();
         }
-      });
-
-      // Sign-up button — placeholder URL, opens only on explicit click
-      signupBtn.addEventListener('click', function () {
-        // Default anchor navigation handles the redirect to:
-        // https://YOUR-SIGNUP-URL-HERE.com
       });
 
       // Trap focus inside modal
@@ -998,13 +1019,8 @@
         }
       });
 
-      /* ============================================================
-         INIT
-         ============================================================ */
-      renderCards();
-
     })();
   </script>
-<script data-cfasync="false" src="https://brijmohan.org/14/e920dcba0bf59d7428a1e444abc94ea1"></script>
+
 </body>
 </html>
