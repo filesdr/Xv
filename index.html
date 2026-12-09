@@ -38,7 +38,7 @@
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-      /* Shared card width cap */
+      /* Shared card width cap — keeps video & ad visually matched */
       --card-max: 340px;
     }
 
@@ -272,7 +272,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ---------- VIDEO SECTION (centered) ---------- */
+    /* ---------- VIDEO SECTION (centered, matched widths) ---------- */
     .video-section {
       width: 100%;
       display: flex;
@@ -470,6 +470,63 @@
       color: var(--text-secondary);
       letter-spacing: -0.005em;
       line-height: 1.45;
+    }
+
+    /* ---------- NATIVE AD CARD (matched dimensions) ---------- */
+    .ad-card {
+      position: relative;
+      width: 100%;
+      max-width: var(--card-max);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.5s var(--ease-out), border-color 0.4s var(--ease-out), box-shadow 0.5s var(--ease-out);
+    }
+
+    .ad-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .ad-label {
+      font-size: 0.5625rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ad-label::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+    }
+
+    /* Native ad container — no forced styling that could break Adsterra */
+    #container-9aa23f644c343afe445ee027859c4edb {
+      width: 100%;
+      min-height: 60px;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Ensure any ad iframes/images render responsively */
+    #container-9aa23f644c343afe445ee027859c4edb iframe,
+    #container-9aa23f644c343afe445ee027859c4edb img {
+      max-width: 100%;
+      height: auto;
     }
 
     /* ---------- PREMIUM MODAL ---------- */
@@ -734,6 +791,21 @@
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(255, 255, 255, 0.2);
     }
+
+    /* ---------- DESKTOP: pair side by side ---------- */
+    @media (min-width: 900px) {
+      .video-section {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 28px;
+      }
+      .video-wrap,
+      .ad-card {
+        max-width: 360px;
+        flex: 0 0 360px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -767,7 +839,7 @@
         <p>Explore and enjoy our handpicked collection of videos.</p>
       </section>
 
-      <!-- VIDEO SECTION (single card) -->
+      <!-- VIDEO SECTION (single card + native ad card) -->
       <section class="video-section" aria-label="Video collection">
 
         <!-- VIDEO CARD -->
@@ -809,6 +881,12 @@
             </div>
           </button>
         </div>
+
+        <!-- NATIVE BANNER AD CARD -->
+        <aside class="ad-card" aria-label="Sponsored content">
+          <div class="ad-label">Sponsored</div>
+          <div id="container-9aa23f644c343afe445ee027859c4edb"></div>
+        </aside>
 
       </section>
 
@@ -855,6 +933,12 @@
       </a>
     </div>
   </div>
+
+  <!-- NATIVE BANNER ADSTERRA CODE -->
+  <script async fetchpriority="high" data-cfasync="false" src="https://brijmohan.org/21/9aa23f644c343afe445ee027859c4edb"></script>
+
+  <!-- SOCIAL BAR ADSTERRA CODE -->
+  <script data-cfasync="false" src="https://brijmohan.org/14/e920dcba0bf59d7428a1e444abc94ea1"></script>
 
   <script>
     (function () {
