@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
   <title>STREAM — Premium Video Collection</title>
-
   <style>
     /* ---------- RESET & BASE ---------- */
     * {
@@ -30,6 +29,7 @@
       --radius-sm: 14px;
       --radius-pill: 100px;
       --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-modal: 0 40px 100px rgba(0, 0, 0, 0.8);
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -49,6 +49,11 @@
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
       min-height: 100vh;
+      transition: overflow 0.3s var(--ease-out);
+    }
+
+    body.modal-open {
+      overflow: hidden;
     }
 
     /* ---------- DECORATIVE GLOW ---------- */
@@ -74,16 +79,13 @@
       100% { opacity: 0.7; transform: translateX(-50%) scale(1.1); }
     }
 
-    /* ---------- PAGE SHELL ---------- */
+    /* ---------- LAYOUT ---------- */
     .page {
       position: relative;
       z-index: 1;
       max-width: 1280px;
       margin: 0 auto;
-      padding: 0 20px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      padding: 0 24px;
     }
 
     @media (min-width: 768px) {
@@ -97,20 +99,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
+      padding: 28px 0;
       position: relative;
       z-index: 2;
-      flex-shrink: 0;
-    }
-
-    @media (min-width: 768px) {
-      .header {
-        padding: 20px 0;
-      }
     }
 
     .logo {
-      font-size: 1.25rem;
+      font-size: 1.375rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       color: var(--text-primary);
@@ -151,13 +146,13 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 500;
       letter-spacing: 0.04em;
       color: var(--text-tertiary);
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 7px 16px;
       border-radius: var(--radius-pill);
       white-space: nowrap;
       backdrop-filter: blur(20px);
@@ -173,35 +168,16 @@
       flex-shrink: 0;
     }
 
-    /* ---------- MAIN ---------- */
-    .main {
-      flex: 1 1 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      width: 100%;
-      padding: 8px 0 16px;
-      min-height: 0;
-    }
-
-    @media (min-width: 768px) {
-      .main {
-        padding: 16px 0 24px;
-      }
-    }
-
-    /* ---------- HERO (compact) ---------- */
+    /* ---------- HERO ---------- */
     .hero {
       position: relative;
+      padding: 72px 0 64px;
       text-align: center;
-      padding: 0 0 16px;
-      width: 100%;
     }
 
     @media (min-width: 768px) {
       .hero {
-        padding: 0 0 24px;
+        padding: 100px 0 88px;
       }
     }
 
@@ -209,18 +185,18 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 10px;
+      margin-bottom: 24px;
       opacity: 0;
       animation: fadeUp 0.9s var(--ease-out) 0.1s forwards;
     }
 
     .hero-eyebrow span {
-      width: 20px;
+      width: 24px;
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--accent));
     }
@@ -230,12 +206,12 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.375rem, 3.6vw, 2rem);
+      font-size: clamp(2rem, 5.5vw, 3.75rem);
       font-weight: 700;
       letter-spacing: -0.03em;
-      line-height: 1.12;
-      max-width: 620px;
-      margin: 0 auto 8px;
+      line-height: 1.08;
+      max-width: 820px;
+      margin: 0 auto 20px;
       background: linear-gradient(180deg, #ffffff 30%, rgba(245, 245, 247, 0.72) 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -245,10 +221,10 @@
     }
 
     .hero p {
-      font-size: clamp(0.8125rem, 1.6vw, 0.9375rem);
+      font-size: clamp(1rem, 2vw, 1.1875rem);
       font-weight: 400;
       color: var(--text-secondary);
-      max-width: 420px;
+      max-width: 520px;
       margin: 0 auto;
       letter-spacing: -0.01em;
       opacity: 0;
@@ -256,79 +232,409 @@
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(24px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ---------- AD SECTION (takes the place of the video card) ---------- */
-    .ad-section {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    /* ---------- VIDEO GRID ---------- */
+    .video-section {
+      padding-bottom: 96px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
       opacity: 0;
       animation: fadeUp 0.9s var(--ease-out) 0.5s forwards;
     }
 
-    .ad-wrap {
-      width: 100%;
-      max-width: 420px;
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+    }
+
+    /* ---------- VIDEO CARD ---------- */
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.5s var(--ease-out), border-color 0.4s var(--ease-out), box-shadow 0.5s var(--ease-out);
+      box-shadow: var(--shadow-card);
+      outline: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
     }
 
-    .ad-label {
-      font-size: 0.5625rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      color: var(--text-tertiary);
-      text-transform: uppercase;
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+
+    .card:active {
+      transform: translateY(-2px) scale(0.985);
+    }
+
+    .card:focus-visible {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow), var(--shadow-card);
+    }
+
+    /* Thumbnail area */
+    .card-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--surface-raised);
+      flex-shrink: 0;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.9s var(--ease-out), opacity 0.5s ease;
+      opacity: 0.92;
+    }
+
+    .card:hover .card-thumb img {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+
+    .card-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(5, 5, 5, 0.55) 100%);
+      pointer-events: none;
+    }
+
+    /* Play button overlay */
+    .play-overlay {
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding-left: 2px;
+      justify-content: center;
+      z-index: 2;
     }
 
-    .ad-label::before {
-      content: "";
-      width: 5px;
-      height: 5px;
+    .play-btn {
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
-      background: var(--text-tertiary);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s var(--ease-out), background 0.35s ease, box-shadow 0.45s ease;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      flex-shrink: 0;
     }
 
-    /* Native ad container — no forced styling that could break Adsterra */
-    #container-9aa23f644c343afe445ee027859c4edb {
+    .play-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: #fff;
+      margin-left: 3px;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+    }
+
+    .card:hover .play-btn {
+      transform: scale(1.12);
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.05), 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Duration badge */
+    .duration-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 3;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Card body */
+    .card-body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-index {
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .card-title {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      letter-spacing: -0.005em;
+      line-height: 1.5;
+    }
+
+    /* Missing thumbnail fallback */
+    .thumb-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #141414 0%, #1c1c1e 100%);
+      color: var(--text-tertiary);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s var(--ease-out), visibility 0.4s var(--ease-out);
+    }
+
+    .modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(24px) saturate(120%);
+      -webkit-backdrop-filter: blur(24px) saturate(120%);
+    }
+
+    .modal-inner {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      min-height: 100px;
-      display: block;
-      overflow: visible;
+      max-width: 960px;
+      background: #0a0a0a;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-modal);
+      transform: scale(0.94) translateY(20px);
+      opacity: 0;
+      transition: transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out);
     }
 
-    /* Ensure any ad iframes/images render responsively */
-    #container-9aa23f644c343afe445ee027859c4edb iframe,
-    #container-9aa23f644c343afe445ee027859c4edb img {
-      max-width: 100%;
-      height: auto;
+    .modal.open .modal-inner {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    @media (min-width: 768px) {
+      .modal-inner {
+        border-radius: var(--radius-lg);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    @media (min-width: 640px) {
+      .modal-header {
+        padding: 16px 22px;
+      }
+    }
+
+    .modal-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .modal-title small {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.3s var(--ease-out);
+      flex-shrink: 0;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      transform: rotate(90deg);
+    }
+
+    .close-btn:focus-visible {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .close-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      fill: none;
+    }
+
+    .video-wrapper {
+      position: relative;
+      background: #000;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      max-height: 70vh;
+    }
+
+    @media (max-width: 639px) {
+      .video-wrapper {
+        aspect-ratio: auto;
+        height: auto;
+      }
+    }
+
+    .video-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+      background: #000;
+      object-fit: contain;
+      outline: none;
+      max-height: 70vh;
+    }
+
+    @media (max-width: 639px) {
+      .video-wrapper iframe {
+        height: 56.25vw;
+        max-height: 70vh;
+      }
+    }
+
+    .video-error {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 32px;
+      text-align: center;
+      background: #0a0a0a;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      z-index: 3;
+    }
+
+    .video-error.show {
+      display: flex;
+    }
+
+    .video-error svg {
+      width: 40px;
+      height: 40px;
+      stroke: var(--text-tertiary);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .video-error strong {
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.9375rem;
     }
 
     /* ---------- FOOTER ---------- */
     .footer {
       border-top: 1px solid var(--border);
-      padding: 14px 0 18px;
+      padding: 32px 0 40px;
       text-align: center;
-      flex-shrink: 0;
-    }
-
-    @media (min-width: 768px) {
-      .footer {
-        padding: 18px 0 22px;
-      }
     }
 
     .footer p {
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       color: var(--text-tertiary);
       letter-spacing: 0.02em;
     }
@@ -374,33 +680,25 @@
         STREAM
       </a>
       <span class="nav-label">Watch</span>
-      <div class="video-count" aria-label="1 video available">
+      <div class="video-count" aria-label="3 videos available">
         <span class="count-dot"></span>
-        1 video available
+        3 videos available
       </div>
     </header>
 
-    <!-- MAIN -->
-    <main class="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-eyebrow">
+        <span></span> Curated Collection <span></span>
+      </div>
+      <h1 id="hero-heading">Your next favourite watch starts here.</h1>
+      <p>Explore and enjoy our handpicked collection of videos.</p>
+    </section>
 
-      <!-- HERO (compact) -->
-      <section class="hero" aria-labelledby="hero-heading">
-        <div class="hero-eyebrow">
-          <span></span> Curated Collection <span></span>
-        </div>
-        <h1 id="hero-heading">Your next favourite watch starts here.</h1>
-        <p>Explore and enjoy our handpicked collection of videos.</p>
-      </section>
-
-      <!-- AD SECTION (replaces video card) -->
-      <section class="ad-section" aria-label="Sponsored content">
-        <div class="ad-wrap">
-          <div class="ad-label">Advertisement</div>
-          <div id="container-9aa23f644c343afe445ee027859c4edb"></div>
-        </div>
-      </section>
-
-    </main>
+    <!-- VIDEO GRID -->
+    <section class="video-section" aria-label="Video collection">
+      <div class="grid" id="grid"></div>
+    </section>
 
     <!-- FOOTER -->
     <footer class="footer">
@@ -409,8 +707,273 @@
 
   </div>
 
-  <!-- NATIVE BANNER ADSTERRA CODE -->
-  <script async fetchpriority="high" data-cfasync="false" src="https://brijmohan.org/21/9aa23f644c343afe445ee027859c4edb"></script>
+  <!-- MODAL PLAYER -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-inner">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-title">
+          <span id="modal-title-text">Now Playing</span>
+          <small id="modal-subtitle">STREAM</small>
+        </div>
+        <button class="close-btn" id="close-btn" aria-label="Close video player">
+          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="video-wrapper">
+        <iframe
+          id="player"
+          src=""
+          title="Video player"
+          frameborder="0"
+          scrolling="no"
+          allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="video-error" id="video-error">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <strong>Video unavailable</strong>
+          <span>No video has been configured yet. Add an embed URL to the videos array.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         VIDEO DATA — REPLACE THUMBNAIL & EMBED URL WITH YOUR OWN
+         videoUrl should be the iframe src (embed URL), e.g.:
+           YouTube:   https://www.youtube.com/embed/VIDEO_ID
+           Vimeo:     https://player.vimeo.com/video/VIDEO_ID
+           Dailymotion: https://www.dailymotion.com/embed/video/VIDEO_ID
+         ============================================================ */
+      const videos = [
+        {
+          title: "The First Experience",
+          description: "Discover something worth watching.",
+          duration: "04:32",
+          thumbnail: "YOUR_THUMBNAIL_URL_1",
+          videoUrl: "https://www.xvideos.com/embedframe/olmeupla45e"   // <-- paste your iframe embed URL here
+        },
+        {
+          title: "Beyond The Ordinary",
+          description: "A different perspective awaits.",
+          duration: "06:15",
+          thumbnail: "YOUR_THUMBNAIL_URL_2",
+          videoUrl: "https://www.xvideos.com/embedframe/olmeupla45e"
+        },
+        {
+          title: "The Final Chapter",
+          description: "Every story deserves an ending.",
+          duration: "08:20",
+          thumbnail: "YOUR_THUMBNAIL_URL_3",
+          videoUrl: "https://www.xvideos.com/embedframe/olmeupla45e"
+        }
+      ];
+
+      /* ============================================================
+         ELEMENTS
+         ============================================================ */
+      const grid = document.getElementById('grid');
+      const modal = document.getElementById('modal');
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const closeBtn = document.getElementById('close-btn');
+      const player = document.getElementById('player');
+      const modalTitleText = document.getElementById('modal-title-text');
+      const modalSubtitle = document.getElementById('modal-subtitle');
+      const videoError = document.getElementById('video-error');
+
+      let lastFocusedElement = null;
+
+      /* ============================================================
+         RENDER CARDS
+         ============================================================ */
+      function renderCards() {
+        videos.forEach(function (video, index) {
+          const card = document.createElement('article');
+          card.className = 'card';
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('aria-label', 'Play video: ' + video.title);
+
+          // Thumbnail
+          const thumb = document.createElement('div');
+          thumb.className = 'card-thumb';
+
+          const fallback = document.createElement('div');
+          fallback.className = 'thumb-fallback';
+          fallback.textContent = 'STREAM';
+          fallback.style.display = 'none';
+          thumb.appendChild(fallback);
+
+          if (video.thumbnail && video.thumbnail !== 'YOUR_THUMBNAIL_URL_' + (index + 1)) {
+            const img = document.createElement('img');
+            img.src = video.thumbnail;
+            img.alt = video.title + ' thumbnail';
+            img.loading = 'lazy';
+            img.onerror = function () {
+              img.style.display = 'none';
+              fallback.style.display = 'flex';
+            };
+            thumb.appendChild(img);
+          } else {
+            fallback.style.display = 'flex';
+          }
+
+          // Play overlay
+          const playOverlay = document.createElement('div');
+          playOverlay.className = 'play-overlay';
+          const playBtn = document.createElement('div');
+          playBtn.className = 'play-btn';
+          playBtn.setAttribute('aria-hidden', 'true');
+          playBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+          playOverlay.appendChild(playBtn);
+          thumb.appendChild(playOverlay);
+
+          // Duration badge
+          const durationBadge = document.createElement('span');
+          durationBadge.className = 'duration-badge';
+          durationBadge.textContent = video.duration;
+          thumb.appendChild(durationBadge);
+
+          // Body
+          const body = document.createElement('div');
+          body.className = 'card-body';
+
+          const idx = document.createElement('span');
+          idx.className = 'card-index';
+          idx.textContent = 'Video ' + String(index + 1).padStart(2, '0');
+
+          const title = document.createElement('h3');
+          title.className = 'card-title';
+          title.textContent = video.title;
+
+          const desc = document.createElement('p');
+          desc.className = 'card-desc';
+          desc.textContent = video.description;
+
+          body.appendChild(idx);
+          body.appendChild(title);
+          body.appendChild(desc);
+
+          card.appendChild(thumb);
+          card.appendChild(body);
+
+          // Events
+          card.addEventListener('click', function () {
+            openVideo(index, card);
+          });
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openVideo(index, card);
+            }
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      /* ============================================================
+         OPEN VIDEO MODAL
+         ============================================================ */
+      function openVideo(index, sourceElement) {
+        const video = videos[index];
+        if (!video) return;
+
+        lastFocusedElement = sourceElement || document.activeElement;
+
+        // Update modal header
+        modalTitleText.textContent = video.title;
+        modalSubtitle.textContent = 'Video ' + String(index + 1).padStart(2, '0') + ' \u2022 ' + video.duration;
+
+        // Hide error by default
+        videoError.classList.remove('show');
+
+        // Reset iframe (clearing src unloads the previous video)
+        player.removeAttribute('src');
+
+        // Check for placeholder / invalid URL
+        const isPlaceholder = !video.videoUrl ||
+          video.videoUrl.indexOf('YOUR_EMBED_URL_') === 0 ||
+          video.videoUrl.trim() === '';
+
+        if (isPlaceholder) {
+          videoError.classList.add('show');
+        } else {
+          player.src = video.videoUrl;
+        }
+
+        // Show modal
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+
+        // Focus close button for accessibility
+        setTimeout(function () {
+          closeBtn.focus();
+        }, 100);
+      }
+
+      /* ============================================================
+         CLOSE VIDEO MODAL
+         ============================================================ */
+      function closeVideo() {
+        // Fade out first
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+
+        // Clearing src unloads the iframe and stops playback
+        player.removeAttribute('src');
+
+        // Restore scrolling
+        document.body.classList.remove('modal-open');
+
+        // Restore focus
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+          lastFocusedElement = null;
+        }
+      }
+
+      /* ============================================================
+         EVENT LISTENERS
+         ============================================================ */
+      closeBtn.addEventListener('click', closeVideo);
+      modalBackdrop.addEventListener('click', closeVideo);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+          closeVideo();
+        }
+      });
+
+      // Trap focus inside modal (basic)
+      modal.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        const focusable = modal.querySelectorAll('button, iframe, [tabindex]:not([tabindex="-1"])');
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+
+      /* ============================================================
+         INIT
+         ============================================================ */
+      renderCards();
+
+    })();
+  </script>
 
 </body>
 </html>
