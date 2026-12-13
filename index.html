@@ -744,33 +744,31 @@
       'use strict';
 
       /* ============================================================
-         VIDEO DATA — REPLACE THUMBNAIL & EMBED URL WITH YOUR OWN
-         videoUrl should be the iframe src (embed URL), e.g.:
-           YouTube:   https://www.youtube.com/embed/VIDEO_ID
-           Vimeo:     https://player.vimeo.com/video/VIDEO_ID
-           Dailymotion: https://www.dailymotion.com/embed/video/VIDEO_ID
+         VIDEO DATA
+         videoUrl is the YouTube embed src.
+         Thumbnails use YouTube's auto-generated preview images.
          ============================================================ */
       const videos = [
         {
-          title: "The First Experience",
-          description: "Discover something worth watching.",
-          duration: "04:32",
-          thumbnail: "YOUR_THUMBNAIL_URL_1",
-          videoUrl: "https://www.xvideos.com/embedframe/olmeupla45e"   // <-- paste your iframe embed URL here
+          title: "Pranks Worth Your 30 Minutes 💀 2026 Edition",
+          description: "Unexpected pranks and reactions that are absolutely priceless.",
+          duration: "30:00",
+          thumbnail: "https://img.youtube.com/vi/PMspRCiqHgM/maxresdefault.jpg",
+          videoUrl: "https://www.youtube.com/embed/PMspRCiqHgM?rel=0"
         },
         {
-          title: "Beyond The Ordinary",
-          description: "A different perspective awaits.",
-          duration: "06:15",
-          thumbnail: "YOUR_THUMBNAIL_URL_2",
-          videoUrl: "https://www.xvideos.com/embedframe/olmeupla45e"
+          title: "Prank Video 02",
+          description: "A fresh batch of laughs from the STREAM collection.",
+          duration: "—",
+          thumbnail: "https://img.youtube.com/vi/aGYdBp4CcIY/maxresdefault.jpg",
+          videoUrl: "https://www.youtube.com/embed/aGYdBp4CcIY?rel=0"
         },
         {
-          title: "The Final Chapter",
-          description: "Every story deserves an ending.",
-          duration: "08:20",
-          thumbnail: "YOUR_THUMBNAIL_URL_3",
-          videoUrl: "https://www.xvideos.com/embedframe/olmeupla45e"
+          title: "Prank Video 03",
+          description: "One more for the watchlist.",
+          duration: "—",
+          thumbnail: "https://img.youtube.com/vi/Tk58ZuCaYoc/maxresdefault.jpg",
+          videoUrl: "https://www.youtube.com/embed/Tk58ZuCaYoc?rel=0"
         }
       ];
 
@@ -809,7 +807,7 @@
           fallback.style.display = 'none';
           thumb.appendChild(fallback);
 
-          if (video.thumbnail && video.thumbnail !== 'YOUR_THUMBNAIL_URL_' + (index + 1)) {
+          if (video.thumbnail) {
             const img = document.createElement('img');
             img.src = video.thumbnail;
             img.alt = video.title + ' thumbnail';
@@ -886,33 +884,24 @@
 
         lastFocusedElement = sourceElement || document.activeElement;
 
-        // Update modal header
         modalTitleText.textContent = video.title;
         modalSubtitle.textContent = 'Video ' + String(index + 1).padStart(2, '0') + ' \u2022 ' + video.duration;
 
-        // Hide error by default
         videoError.classList.remove('show');
 
         // Reset iframe (clearing src unloads the previous video)
         player.removeAttribute('src');
 
-        // Check for placeholder / invalid URL
-        const isPlaceholder = !video.videoUrl ||
-          video.videoUrl.indexOf('YOUR_EMBED_URL_') === 0 ||
-          video.videoUrl.trim() === '';
-
-        if (isPlaceholder) {
+        if (!video.videoUrl || video.videoUrl.trim() === '') {
           videoError.classList.add('show');
         } else {
           player.src = video.videoUrl;
         }
 
-        // Show modal
         modal.classList.add('open');
         modal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
 
-        // Focus close button for accessibility
         setTimeout(function () {
           closeBtn.focus();
         }, 100);
@@ -922,17 +911,14 @@
          CLOSE VIDEO MODAL
          ============================================================ */
       function closeVideo() {
-        // Fade out first
         modal.classList.remove('open');
         modal.setAttribute('aria-hidden', 'true');
 
         // Clearing src unloads the iframe and stops playback
         player.removeAttribute('src');
 
-        // Restore scrolling
         document.body.classList.remove('modal-open');
 
-        // Restore focus
         if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
           lastFocusedElement.focus();
           lastFocusedElement = null;
